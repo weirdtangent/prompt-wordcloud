@@ -9,7 +9,7 @@
       "name": "prompt-wordcloud",
       "source": "./",
       "description": "Turn the prompts you typed into Claude Code this year into a word cloud image, entirely on your machine.",
-      "version": "0.1.0"
+      "version": "0.1.1"
     }
   ]
 }

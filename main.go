@@ -25,6 +25,7 @@ type entry struct {
 	IsMeta       bool   `json:"isMeta"`
 	IsSidechain  bool   `json:"isSidechain"`
 	Entrypoint   string `json:"entrypoint"`
+	TurnOrigin   string `json:"turnOrigin"`
 	PromptSource string `json:"promptSource"`
 	Origin       *struct {
 		Kind string `json:"kind"`
@@ -39,7 +40,7 @@ var (
 	reArgs    = regexp.MustCompile(`(?s)<command-args>(.*?)</command-args>`)
 	reNoise   = regexp.MustCompile("`[^`]*`|https?://\\S+|\\S+@\\S+|\\S*/\\S*")
 	reWord    = regexp.MustCompile(`[a-zA-Z][a-zA-Z']*[a-zA-Z]`)
-	skipStart = []string{"<", "Caveat:", "[Request interrupted", "This session is being continued"}
+	skipStart = []string{"<", "Caveat:", "[Request interrupted", "This session is being continued", "Another Claude session sent a message"}
 )
 
 var stop = map[string]bool{}
@@ -66,7 +67,8 @@ func promptText(e entry, year string) string {
 		if e.Origin.Kind != "human" || e.PromptSource == "suggestion_accepted" {
 			return ""
 		}
-	} else if e.Entrypoint != "cli" { // older entries lack origin; sdk-cli is scripted
+	} else if e.Entrypoint != "cli" || (e.TurnOrigin != "" && e.TurnOrigin != "human") {
+		// No origin: sdk-cli is scripted; turnOrigin marks peer-session messages, task notifications and scheduled runs
 		return ""
 	}
 	var s string

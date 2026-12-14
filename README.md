@@ -22,7 +22,7 @@ go run github.com/weirdtangent/prompt-wordcloud@latest -out ~/prompt-wordcloud.p
 
 ## What counts
 
-Only prompts you typed yourself. Left out: subagent and headless (`claude -p`) sessions, accepted prompt suggestions, task notifications, slash-command output (the arguments you typed are kept), pasted blocks, code, URLs and file paths. Prompts over 1,000 characters are skipped because they are mostly pasted logs, and a prompt repeated verbatim (such as a `/loop`) counts once.
+Only prompts you typed yourself. Left out: subagent and headless (`claude -p`) sessions, messages from other Claude sessions, scheduled runs, accepted prompt suggestions, task notifications, slash-command output (the arguments you typed are kept), pasted blocks, code, URLs and file paths. Prompts over 1,000 characters are skipped because they are mostly pasted logs, and a prompt repeated verbatim (such as a `/loop`) counts once.
 
 Words are tagged by part of speech within each prompt, and only nouns and verbs are kept. Plurals fold into their singular when both appear; verb tenses stay separate. A word's size is proportional to its count.
 

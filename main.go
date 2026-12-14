@@ -132,7 +132,7 @@ func main() {
 			seen[s] = true
 			for _, w := range words(reNoise.ReplaceAllString(s, " "), *nounsVerbs) {
 				w = strings.TrimSuffix(strings.ToLower(w), "'s")
-				if len(w) >= 3 && !stop[w] {
+				if len(w) >= 3 && !stop[w] && !strings.Contains(w, "'") { // contractions are all filler
 					counts[w]++
 				}
 			}

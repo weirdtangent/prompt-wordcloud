@@ -1,0 +1,15 @@
+{
+  "name": "prompt-wordcloud",
+  "description": "A word cloud of the prompts you typed into Claude Code this year.",
+  "owner": {
+    "name": "weirdtangent"
+  },
+  "plugins": [
+    {
+      "name": "prompt-wordcloud",
+      "source": "./",
+      "description": "Turn the prompts you typed into Claude Code this year into a word cloud image, entirely on your machine.",
+      "version": "0.1.0"
+    }
+  ]
+}

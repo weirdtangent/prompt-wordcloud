@@ -1,0 +1,10 @@
+{
+  "name": "prompt-wordcloud",
+  "description": "Turn the prompts you typed into Claude Code this year into a word cloud image, entirely on your machine.",
+  "version": "0.1.0",
+  "author": {
+    "name": "weirdtangent"
+  },
+  "repository": "https://github.com/weirdtangent/prompt-wordcloud",
+  "license": "MIT"
+}
